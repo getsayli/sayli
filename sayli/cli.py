@@ -26,6 +26,9 @@ def fetch(source, sub, tmp):
         r = subprocess.run(["git", "-c", "credential.helper=", "clone", "-q", "--depth", "1", "--", "https://github.com/%s.git" % name, root],
                            capture_output=True, text=True, timeout=180, env=dict(env, GIT_TERMINAL_PROMPT="0", GIT_LFS_SKIP_SMUDGE="1"))
         if r.returncode:
+            if "could not read Username" in r.stderr:
+                raise run.SayliError("there is no public repository %s on GitHub. Check the spelling; for a private one, "
+                                     "download it and give SAYLI the folder." % name)
             raise run.SayliError("could not download %s: %s" % (name, r.stderr.strip()[-200:]))
     if sub:
         full = os.path.realpath(os.path.join(root, sub))
