@@ -9,8 +9,11 @@ args=(--fail-on "${SAYLI_FAIL_ON:-leak}")
 while IFS= read -r line; do
   [ -z "$line" ] || args+=("--allow=$line")
 done <<<"${SAYLI_ALLOW:-}"
-out="$(mktemp)"
-trap 'rm -f "$out"' EXIT
+# A folder of its own: in /tmp itself, Linux stops root from writing a file another user made.
+tmp="$(mktemp -d)"
+trap 'rm -rf "$tmp"' EXIT
+out="$tmp/summary.md"
+: > "$out"
 as_root=()
 [ "$(id -u)" = 0 ] || as_root=(sudo -n)
 # Only PATH crosses into the root command: no token of the workflow does.

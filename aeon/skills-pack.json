@@ -1,6 +1,6 @@
 {
   "name": "SAYLI Pack",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Find out which installed community skills leak your API keys. SAYLI runs them daily with fake keys in a separate job without secrets, and this skill notifies you when a result changes.",
   "author": "getsayli",
   "license": "MIT",
