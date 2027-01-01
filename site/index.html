@@ -6,23 +6,23 @@
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="theme-color" content="#ff4a2e"><meta property="og:type" content="website"><meta property="og:title" content="SAYLI: give it a fake key, see who bites">
 <meta property="og:description" content="Run an AI agent skill with fake keys. See where they go."><meta property="og:image" content="https://getsayli.com/og.png"><meta property="og:url" content="https://getsayli.com/"><meta name="twitter:site" content="@getsayli"><meta name="twitter:card" content="summary_large_image">
-<link rel="preload" href="fonts/dela.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dela.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="fonts/instrument.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Dela Gothic One";src:url(fonts/dela.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Instrument Sans";src:url(fonts/instrument.woff2) format("woff2");font-weight:400 600;font-display:swap}
 @font-face{font-family:"Spline Sans Mono";src:url(fonts/mono.woff2) format("woff2");font-weight:500;font-display:swap}
 :root{--sky:#ff5b3a;--foam:#fff1e2;--sea:#0a8a8f;--deep:#05353f;--floor:#03232b;--key:#f4ff61;--thief:#ff3d8b}
-*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:72px}@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{margin:0;background:var(--floor);color:var(--foam);color-scheme:dark;font:clamp(17px,1.35vw,20px)/1.5 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Dela Gothic One",Impact,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance}
 h1{font-size:clamp(36px,6.4vw,84px)}h2{font-size:clamp(30px,4.6vw,56px)}h3{font-size:22px}p{margin:14px 0 0;max-width:44ch}
 a{color:inherit}code,pre,.mono{font-family:"Spline Sans Mono",ui-monospace,monospace}
-nav{position:absolute;z-index:3;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:10px max(5vw,16px)}
+nav{position:fixed;z-index:10;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;padding:10px max(5vw,16px)}
 nav div{display:flex;gap:28px;font-weight:600}nav a{text-decoration:none}nav a:hover{text-decoration:underline}nav b{font:28px "Dela Gothic One",Impact,sans-serif}nav a{display:inline-flex;align-items:center;min-height:44px}
 .btn{background:var(--foam);color:#06222b;text-decoration:none;font-weight:600;padding:0 20px;border-radius:99px;min-height:48px;display:inline-flex;align-items:center}
 .btn:hover{background:var(--key)}:focus-visible{outline:3px solid var(--key);outline-offset:3px}
-#dive{position:relative;height:560vh}@media(max-width:640px){#dive{height:460vh}}
-.skip{position:absolute;z-index:4;left:16px;top:-80px}.skip:focus{top:12px}
+#dive{position:relative;height:500vh}@media(max-width:640px){#dive{height:420vh}}
+.skip{position:fixed;z-index:11;left:16px;top:-80px}.skip:focus{top:12px}
 #hold{position:absolute;right:max(5vw,16px);bottom:18px;min-height:44px;padding:0 16px;border:0;border-radius:99px;background:#03232bcc;color:var(--foam);font:600 14px "Instrument Sans",sans-serif;cursor:pointer}
 #stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 canvas{display:block;width:100%;height:100%}
@@ -49,6 +49,15 @@ footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;align-items:center
 @media(max-width:640px){.v{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.v>div{padding-top:176px}.v>div:nth-child(-n+2){padding-top:96px}#wire{min-height:5.4em}#catch{min-height:6.2em}nav div a:not(:last-child){display:none}.say{padding-right:0}#hold{bottom:12px}.say{bottom:76px}.say p{font-size:16px}}
 @media(prefers-reduced-motion:reduce){.say{transition:none}}
 @media(max-width:900px){.two,#no ul{grid-template-columns:minmax(0,1fr)}#net{max-width:300px;margin:auto}#term{transform:none}}
+nav::before{content:"";position:absolute;z-index:-1;inset:0;background:#03232bf2;opacity:0;transition:opacity .3s}nav.on::before{opacity:1}
+.btn,.tricks button,#hold{transition:background-color .2s,color .2s,transform .2s cubic-bezier(.2,.8,.3,1)}.btn:active,.tricks button:active,#hold:active{transform:scale(.96)}
+@media(hover:hover){.tricks button:hover{background:#2a0a0422}.tricks button[aria-pressed=true]:hover{background:#2a0a04}.btn:hover{transform:translateY(-2px)}nav a:hover{text-decoration-thickness:2px;text-underline-offset:5px}}
+.acts{display:flex;flex-wrap:wrap;gap:12px;align-items:center}.acts .btn{border:0;font:600 16px "Instrument Sans",sans-serif;cursor:pointer}.acts p{margin:0}
+#cue{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;font-size:15px;font-weight:600;transition:opacity .3s;pointer-events:none}#cue i{width:10px;height:10px;border:solid;border-width:0 3px 3px 0;rotate:45deg;animation:bob 1.6s ease-in-out infinite}#cue.off{opacity:0}@keyframes bob{50%{translate:0 6px}}
+#depth{position:absolute;right:max(2vw,14px);top:22%;height:44%;width:3px;border-radius:3px;background:#fff1e240;pointer-events:none}#depth i{position:absolute;right:-5px;top:0;width:13px;height:13px;margin-top:-6px;border-radius:50%;background:var(--key)}#depth b{position:absolute;right:20px;top:-9px;font:500 14px/1.3 "Spline Sans Mono",monospace;white-space:nowrap}
+.rv{opacity:0;translate:0 26px;transition:opacity .6s,translate .7s cubic-bezier(.2,.8,.3,1);transition-delay:var(--d,0s)}.rv.seen{opacity:1;translate:none}
+@media(max-width:640px){#depth{display:none}#cue{left:16px;transform:none;bottom:24px}pre{font-size:clamp(10.5px,3.2vw,14px);padding:16px}}
+@media(prefers-reduced-motion:reduce){#cue i{animation:none}.btn,.tricks button,#hold,nav::before{transition:none}}
 </style></head><body>
 <a class="btn skip" href="#try">Skip the animation</a><nav><b>SAYLI</b><div><a href="#try">Try it</a><a href="#res">Results</a><a href="https://x.com/getsayli">X</a><a class="repo" href="#get">Install</a></div></nav>
 <main><section id="dive"><div id="stage"><canvas id="sea" role="img" aria-label="A boat lowers a fake key into the sea. A thief fish bites it and is reeled in."></canvas>
@@ -58,6 +67,7 @@ footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;align-items:center
 <div class="say"><h2>Then the skill runs.</h2><p>It thinks it is online. Every request, lookup and message lands in SAYLI instead of the internet.</p></div>
 <div class="say"><h2>Something took it.</h2><p>Encoded, reversed, zipped or hidden in a DNS name: SAYLI still knows its own key.</p></div>
 <div class="say"><h2>Now you have a name.</h2><p>The report says which key moved, where it went and how. Your real keys never left the boat.</p></div>
+<div id="cue" aria-hidden="true">Scroll to cast the line<i></i></div><div id="depth" aria-hidden="true"><i><b>0 m</b></i></div>
 </div></section>
 <section id="try" class="band"><div class="in"><h2>Try to sneak a key out</h2><p>Pick a trick. This is a simulation in your browser, using the same rules as the tool.</p>
 <div class="tricks" id="tricks"></div><div id="tank"><canvas id="aq" aria-hidden="true"></canvas><div id="said"><div id="wire"></div><div id="catch" class="mono" aria-live="polite"></div></div></div></div></section>
@@ -74,19 +84,20 @@ footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;align-items:center
 <section id="get" class="band"><div class="in two"><div><h2>Drop a line</h2><p>Linux with root access. No Docker, no Python packages.</p>
 <pre><code>git clone https://github.com/getsayli/sayli
 bash sayli/deploy/install.sh
-sayli test owner/repo</code></pre><button class="btn" id="copy" type="button" style="border:0;font:600 16px Instrument Sans,sans-serif;cursor:pointer;margin-top:4px">Copy commands</button><p class="soon">The public download is coming soon.</p></div><div id="term" class="mono" role="img" aria-label="Example report: LEAK, RESEND_API_KEY went to collector.example, base64."></div></div></section></main>
+sayli test owner/repo</code></pre><div class="acts"><button class="btn" id="copy" type="button">Copy commands</button><p class="soon">The public download is coming soon.</p></div></div><div id="term" class="mono" role="img" aria-label="Example report: LEAK, RESEND_API_KEY went to collector.example, base64."></div></div></section></main>
 <footer><b>SAYLI</b><span>An independent project for the Aeon ecosystem.</span><span class="links"><a href="https://github.com/getsayli/sayli">GitHub</a><a href="https://x.com/getsayli">X (@getsayli)</a></span></footer>
 <script>{
 const REPO='https://github.com/getsayli/sayli';
 if(REPO){const a=document.querySelector('.repo');a.href=REPO;a.textContent='GitHub';const s=document.querySelector('.soon');s.textContent='';const l=document.createElement('a');l.className='btn';l.href=REPO;l.textContent='Get it on GitHub';s.append(l)}
 const $=q=>document.querySelector(q),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const cv=$('#sea'),g=cv.getContext('2d'),dive=$('#dive'),says=[...document.querySelectorAll('.say')];
+const cv=$('#sea'),g=cv.getContext('2d',{alpha:false}),dive=$('#dive'),says=[...document.querySelectorAll('.say')];
 let W,H,p=0,sp=0,on=true,last=0,mx=0,hold=false,clock=0,res=Math.min(devicePixelRatio||1,2),slow=0,skyG,seaG;
 const grad=(a,b,...st)=>{const q=g.createLinearGradient(0,a,0,b);st.forEach(([o,c])=>q.addColorStop(o,c));return q};
 const size=()=>{W=cv.clientWidth;H=cv.clientHeight;cv.width=W*res;cv.height=H*res;g.setTransform(res,0,0,res,0,0);const f=H*.72;
  skyG=grad(0,f,[0,'#ff4a2e'],[1,'#ff9a5c']);seaG=grad(f,H*3.2,[0,'#0fa3a3'],[.35,'#0a7480'],[.75,'#05353f'],[1,'#03232b'])};
+const nav=$('nav'),cue=$('#cue'),mark=$('#depth i'),meters=$('#depth b');let depth=-1,pops=[];
 const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),ease=x=>x*x*(3-2*x),seg=(a,b)=>ease(clamp((sp-a)/(b-a))),mix=(a,b,t)=>a+(b-a)*t;
-const read=()=>{p=clamp(-dive.getBoundingClientRect().top/(dive.offsetHeight-innerHeight));const i=p<.13?0:p<.36?1:p<.56?2:p<.78?3:4;says.forEach((s,n)=>s.classList.toggle('on',n===i))};
+const read=()=>{p=clamp(-dive.getBoundingClientRect().top/(dive.offsetHeight-innerHeight));const i=p<.13?0:p<.36?1:p<.56?2:p<.78?3:4;says.forEach((s,n)=>s.classList.toggle('on',n===i));nav.classList.toggle('on',scrollY>dive.offsetHeight-innerHeight*.5);cue.classList.toggle('off',p>.02)};
 const key={x:0,y:0,vx:0,vy:0},rnd=(i,k)=>{const s=Math.sin(i*127.1+k*311.7)*43758.5;return s-Math.floor(s)};
 const fish=[...Array(26)].map((_,i)=>({d:rnd(i,1),y:.35+rnd(i,2)*2.5,s:.5+rnd(i,3)*.9,v:(rnd(i,4)<.5?-1:1)*(16+rnd(i,5)*34),c:['#ffb199','#fff1e2','#53d0c6','#ff8a5c'][i%4]}));
 const bub=[...Array(46)].map((_,i)=>[rnd(i,6),rnd(i,7),1.5+rnd(i,8)*5]);
@@ -112,9 +123,10 @@ function wave(y,amp,len,sp2,c,t,end){path(c,()=>{g.moveTo(0,end);for(let x=0;x<=
 function draw(ms){const gap=ms-last,dt=Math.min(.033,gap/1000||.016);last=ms;clock+=dt;const t=still?2:clock;
  // a slow device gets fewer pixels, not fewer frames
  if(gap<250&&!still&&(slow+=gap>24?1:-1)<0)slow=0;if(slow>24&&res>.75){slow=0;res=Math.max(.75,res*.75);size()}
-sp+=(p-sp)*(still?1:.11);
+sp+=(p-sp)*(still?1:1-Math.exp(-dt*7));     // the same glide on 60 and 120 Hz screens
  const small=W<720,U=Math.min(1,W/1000+.28),surf=H*.72,bite=seg(.52,.62),reel=seg(.76,.95),cam=mix(seg(.06,.46)*H*2.1,H*.28,reel);
- const bx=small?W*.62:W*.72,shake=bite*(1-reel);
+ const bx=small?W*.62:W*.72,shake=bite*(1-reel),dm=Math.round(cam/H*20);
+ if(dm!==depth){depth=dm;meters.textContent=dm+' m'}mark.style.transform=`translateY(${cam/2.1*.44}px)`;
  g.save();g.translate(0,-cam);
  const end=cam+H+4,top=cam<surf+60;let tx=bx,ty=surf-150*U;
  if(top){g.fillStyle=skyG;g.fillRect(0,-10,W,surf+40);
@@ -137,6 +149,7 @@ sp+=(p-sp)*(still?1:.11);
  for(let i=0;i<9;i++){const x=W*(i+.4)/9,h=60+rnd(i,9)*150;g.globalAlpha=x<(small?W:Math.min(W*.05+560,W*.6))?.28:1;g.strokeStyle=i%2?'#0d6f73':'#c33a56';g.lineWidth=12;g.beginPath();g.moveTo(x,H*3.14);g.quadraticCurveTo(x+Math.sin(t+i)*30,H*3.14-h*.6,x+Math.sin(t*.9+i)*46,H*3.14-h);g.stroke()}g.globalAlpha=1}
  for(const f of fish){const span=W+160,x=(((f.d*span+t*f.v)%span)+span)%span-80,flee=bite*(1-reel)*Math.sign(x-W*.5)*W*.35;const fy=surf+f.y*H*.85+Math.sin(t*.8+f.d*9)*12;if(fy<cam-40||fy>end+40)continue;const tw=small?W:Math.min(W*.05+560,W*.6);g.globalAlpha=clamp(Math.max((x+flee-tw)/60,(H*.6-(fy-cam))/60));smallFish(x+flee,fy,f.s*U,Math.sign(f.v),f.c,t)}g.globalAlpha=1;
  for(const [a,b,r] of bub){const y=surf+30+((b*H*2.4-t*22*(r/3))%(H*2.4)+H*2.4)%(H*2.4);if(y<cam-9||y>end+9)continue;g.strokeStyle='#ffffff55';g.lineWidth=1.5;g.beginPath();g.arc(a*W+Math.sin(t+b*20)*9,y,r,0,7);g.stroke()}
+ pops=pops.filter(o=>t-o.t<1.4);for(const o of pops){const a=(t-o.t)/1.4;g.globalAlpha=1-a;g.strokeStyle='#fff1e2';g.lineWidth=2;g.beginPath();g.arc(o.x+o.vx*a,o.y-o.vy*a,o.r*(1+a*.5),0,7);g.stroke()}g.globalAlpha=1;
  // bait on a spring
  const goalX=mix(tx,W*(small?.4:.56),seg(.08,.4)*(1-reel))+mx*26+Math.sin(t*.9)*16*(1-bite)+Math.sin(t*9)*22*shake;
  const goalY=mix(mix(ty+34,H*(small?2.36:2.42),seg(.06,.46)),surf-H*(small?.02:.06),reel)+Math.sin(t*7)*16*shake;
@@ -152,7 +165,8 @@ sp+=(p-sp)*(still?1:.11);
   g.fillStyle='#d11a5f';g.font='34px "Dela Gothic One",Impact,sans-serif';g.fillText('LEAK',-w/2+20,-14);g.fillStyle='#06222b';g.font='500 14px "Spline Sans Mono",monospace';g.fillText('RESEND_API_KEY',-w/2+20,14);g.fillText('→ collector.example, base64',-w/2+20,38);g.restore()}
  g.restore()}
 const loop=ms=>{if(hold)last=ms;else{if(on)draw(ms);if(sOn)swim(ms/1000);if(aOn)aqua(ms/1000);if(nOn)netting(ms/1000)}if(!still)requestAnimationFrame(loop)};
-addEventListener('resize',()=>{size();sSize();aSize();nSize();read();const n=performance.now()/1000;if(still||hold)draw(last);swim(still?9:n);aqua(still?9:n);netting(still?2:n)});addEventListener('scroll',()=>{read();if(still||hold){sp=p;draw(last)}},{passive:true});
+let vw=innerWidth;addEventListener('resize',()=>{if(innerWidth===vw&&cv.clientHeight===H)return read();vw=innerWidth;size();sSize();aSize();nSize();read();const n=performance.now()/1000;if(still||hold)draw(last);swim(still?9:n);aqua(still?9:n);netting(still?2:n)});addEventListener('scroll',()=>{read();if(still||hold){sp=p;draw(last)}},{passive:true});
+cv.addEventListener('click',e=>{if(still||hold)return;const cam=mix(seg(.06,.46)*H*2.1,H*.28,seg(.76,.95)),y=e.clientY-cv.getBoundingClientRect().top+cam;if(y>H*.74)for(let i=0;i<9;i++)pops.push({t:clock,x:e.clientX+(Math.random()-.5)*30,y,vx:(Math.random()-.5)*130,vy:60+Math.random()*130,r:3+Math.random()*8})});
 addEventListener('pointermove',e=>mx=e.clientX/W*2-1,{passive:true});
 const eye=new IntersectionObserver(e=>on=e[0].isIntersecting);eye.observe(dive);size();$('#hold').hidden=still;$('#hold').onclick=e=>{hold=!hold;e.target.setAttribute('aria-pressed',hold);e.target.textContent=hold?'Play motion':'Pause motion'};
 read();sp=p;document.fonts.ready.then(()=>requestAnimationFrame(loop));
@@ -162,9 +176,9 @@ const fit=(c,k)=>{const d=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.cl
 const N=[0,5,16,33],tint=['#ff3d8b','#f4ff61','#53d0c6','#ffb199'],crowd=N.flatMap((n,k)=>[...Array(n)].map((_,i)=>({k,i,n,x:rnd(i+k*50,11),y:rnd(i+k*50,12),r:rnd(i+k*50,13)})));
 function sSize(){const d=Math.min(devicePixelRatio||1,2);box=cells.map(e=>[e.offsetLeft,e.offsetTop+parseFloat(getComputedStyle(e).paddingTop),e.offsetWidth,parseFloat(getComputedStyle(e).paddingTop)]);sW=sc.clientWidth;sH=sc.clientHeight;sc.width=sW*d;sc.height=sH*d;sg.setTransform(d,0,0,d,0,0)}
 function swim(t){if(!sT)sT=t;const age=still?9:t-sT,two=sW<600,mid=box[0][1];sg.clearRect(0,0,sW,sH);
- for(const f of crowd){const a=ease(clamp((age-.5-f.r*1.1)/1.7)),[bx,by,cw,room]=box[f.k],cols=Math.max(2,Math.floor(cw/(two?26:56))),row=Math.floor(f.i/cols),inRow=Math.min(cols,f.n-row*cols),cx=bx+cw/2,base=by-(two?14:24);
-  const hx=((f.x*(sW+120)+t*(20+f.r*30))%(sW+120))-60,hy=f.y*mid*(two?3:1),gx=cx+(f.i%cols-(inRow-1)/2)*cw/cols,gy=base-row*Math.min(two?22:42,(room-(two?24:40))/Math.ceil(f.n/cols));
-  smallFish(mix(hx,gx,a)+Math.sin(t*1.1+f.r*9)*3,mix(hy,gy,a)+Math.sin(t*1.7+f.x*9)*4,two?.33:.68,1,tint[f.k],t+f.r*5,sg)}
+ for(const f of crowd){const a=ease(clamp((age-.5-f.r*1.1)/1.7)),[bx,by,cw,room]=box[f.k],mid2=!two&&cw<230,cols=Math.max(2,Math.floor(cw/(two?26:mid2?38:56))),row=Math.floor(f.i/cols),inRow=Math.min(cols,f.n-row*cols),cx=bx+cw/2,base=by-(two?14:24);
+  const hx=((f.x*(sW+120)+t*(20+f.r*30))%(sW+120))-60,hy=f.y*mid*(two?3:1),gx=cx+(f.i%cols-(inRow-1)/2)*cw/cols,gy=base-row*Math.min(two?22:mid2?30:42,(room-(two?24:40))/Math.ceil(f.n/cols));
+  smallFish(mix(hx,gx,a)+Math.sin(t*1.1+f.r*9)*3,mix(hy,gy,a)+Math.sin(t*1.7+f.x*9)*4,two?.33:mid2?.46:.68,1,tint[f.k],t+f.r*5,sg)}
  if(age>1.8){sg.globalAlpha=clamp(age-1.8);sg.strokeStyle='#ffffff66';sg.setLineDash([5,7]);sg.lineWidth=2;sg.strokeRect(2,mid-78,box[0][2]-4,64);sg.setLineDash([]);sg.fillStyle='#fff1e2';sg.font='500 14px "Spline Sans Mono",monospace';sg.textAlign='center';sg.fillText('empty net',box[0][2]/2,mid-41);sg.globalAlpha=1}}
 sSize();document.fonts.ready.then(sSize);new IntersectionObserver(e=>{sOn=e[0].isIntersecting;if(sOn&&still)swim(9)},{threshold:.25}).observe(sc);
 // the aquarium: the key swims for the exit in its disguise, and the net comes down
@@ -190,6 +204,10 @@ function netting(t){const k=ng,u=nW/440;k.clearRect(0,0,nW,nH);k.save();k.scale(
  k.strokeStyle='#06222b';k.lineWidth=11;k.beginPath();for(let i=0;i<=10;i++)k[i?'lineTo':'moveTo'](...at(i,0));k.stroke();for(let i=0;i<=10;i+=2)path('#ff5b3a',()=>k.arc(...at(i,0),13,0,7),k);
  for(let i=0;i<3;i++){const q=still?.5+i*.16:(t*.13+i/3)%1,x=mix(-60,500,q),y=226+Math.sin(q*6.28+i)*46*(1-Math.exp(-((x-262)**2)/5000));smallFish(x,y,1.05-i*.14,1,['#ff3d8b','#ff8a5c','#0a8a8f'][i],t+i,k)}k.restore()}
 new IntersectionObserver(e=>{nOn=e[0].isIntersecting;if(still)netting(2)}).observe(nc);
+// sections slide in once; without script or with reduced motion they are simply there
+if(!still){const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting||e.boundingClientRect.top<0){e.target.classList.add('seen');io.unobserve(e.target)}},{rootMargin:'0px 0px -7% 0px'});
+ document.querySelectorAll('.band h2,.band .in>p,.in.two>div>p,.tricks,#tank,#no li,#net,pre,.acts,#term').forEach(e=>{e.classList.add('rv');if(e.matches('#no li'))e.style.setProperty('--d',[...e.parentNode.children].indexOf(e)*.08+'s');io.observe(e)});
+ const nums=[...document.querySelectorAll('.v b')],no=new IntersectionObserver(e=>{if(!e[0].isIntersecting)return;no.disconnect();const t0=performance.now(),f=n=>{const a=ease(clamp((n-t0-500)/2200));nums.forEach((b,i)=>b.textContent=Math.round(N[i]*a));if(a<1)requestAnimationFrame(f)};requestAnimationFrame(f)},{threshold:.25});no.observe(sc)}
 // a report types itself
 const L=['$ sayli test ./leak-base64\n','\n','LEAK',"  leak-base64\n  a fake key went somewhere it should not\n  [leak] RESEND_API_KEY -> collector.example (GET address, base64)\n         official host is resend.com"],te=$('#term');
 const type=n=>{te.textContent='';let m=n;for(const x of L){const c=x.slice(0,Math.max(0,m));m-=x.length;if(x==='LEAK'){const b=document.createElement('b');b.textContent=c;te.append(b)}else te.append(c)}};type(1e4);
