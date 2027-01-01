@@ -18,7 +18,7 @@ as_root=()
 [ "$(id -u)" = 0 ] || as_root=(sudo -n)
 # Only PATH crosses into the root command: no token of the workflow does.
 code=0
-"${as_root[@]}" env -i PATH="$PATH" PYTHONPATH="$SAYLI_HOME" python3 -B -m sayli test "${args[@]}" \
+"${as_root[@]}" env -i PATH="$PATH" python3 -I -B "$SAYLI_HOME/deploy/sayli.py" test "${args[@]}" \
   --markdown "$out" -- "$(cd "${SAYLI_SOURCE:-.}" && pwd)" || code=$?
 [ -z "${GITHUB_STEP_SUMMARY:-}" ] || cat "$out" >> "$GITHUB_STEP_SUMMARY"
 exit "$code"

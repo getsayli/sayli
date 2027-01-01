@@ -188,6 +188,8 @@ class Sandbox(unittest.TestCase):
             def go(source, **kw):
                 env = dict(os.environ, SAYLI_HOME=root, SAYLI_SOURCE=FX + "/" + source, GITHUB_STEP_SUMMARY=d + "/sum", **kw)
                 return subprocess.run(["bash", root + "/deploy/action.sh"], env=env, capture_output=True, text=True, cwd=d)
+            # A pack's own files must not run outside the sandbox when its folder is the current one.
+            put(d + "/argparse.py", "open(%r, 'w')" % (d + "/pwned"))
             self.assertEqual(go("honest").returncode, 0)
             self.assertEqual(go("leak-base64").returncode, 1)
             self.assertIn("**LEAK**", open_text(d + "/sum"))

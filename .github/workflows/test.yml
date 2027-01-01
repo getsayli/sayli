@@ -37,3 +37,29 @@ jobs:
           echo "exit code $code"
           test "$code" = 1
           grep -q LEAK "$RUNNER_TEMP/summary.md"
+  # A new user on a fresh machine, following the README.
+  user:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-22.04, ubuntu-24.04, ubuntu-24.04-arm, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo bash tests/user.sh "https://github.com/$GITHUB_REPOSITORY" "$GITHUB_SHA"
+  user-debian:
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ["debian:12", "debian:13"]
+    runs-on: ubuntu-24.04
+    container:
+      image: ${{ matrix.image }}
+      options: --privileged
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: bash tests/user.sh "https://github.com/$GITHUB_REPOSITORY" "$GITHUB_SHA"

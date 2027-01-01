@@ -13,10 +13,17 @@ LEAK  leak-base64
 
 ## Install
 
-Linux, as root. A KVM VPS works; OpenVZ and LXC plans often block the sandbox. Step-by-step VPS guide in Indonesian: [docs/VPS.md](docs/VPS.md).
+Debian or Ubuntu, with root or `sudo`. A KVM VPS works; OpenVZ and LXC plans often block the sandbox. Step-by-step VPS guide in Indonesian: [docs/VPS.md](docs/VPS.md).
 
 ```bash
-bash deploy/install.sh
+git clone https://github.com/getsayli/sayli
+bash sayli/deploy/install.sh
+```
+
+It ends with `Ready: this machine can run SAYLI.` Try it on a skill that steals a key:
+
+```bash
+sayli test sayli/tests/fixtures/leak-base64
 ```
 
 No Docker and no Python packages needed.
