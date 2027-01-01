@@ -7,6 +7,12 @@ inputs:
   skill:
     description: Only this skill (default is every skill in the pack)
     default: ""
+  lock:
+    description: "An Aeon skills.lock: test only the community skills it lists"
+    default: ""
+  out:
+    description: Folder for the HTML and JSON reports (default is none)
+    default: ""
   fail-on:
     description: "leak, review or untested: the mildest result that fails the check"
     default: leak
@@ -24,6 +30,8 @@ runs:
         SAYLI_HOME: ${{ github.action_path }}
         SAYLI_SOURCE: ${{ inputs.source }}
         SAYLI_SKILL: ${{ inputs.skill }}
+        SAYLI_LOCK: ${{ inputs.lock }}
+        SAYLI_OUT: ${{ inputs.out }}
         SAYLI_FAIL_ON: ${{ inputs.fail-on }}
         SAYLI_ALLOW: ${{ inputs.allow }}
         SAYLI_VAR: ${{ inputs.var }}

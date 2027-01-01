@@ -4,6 +4,8 @@ set -euo pipefail
 args=(--fail-on "${SAYLI_FAIL_ON:-leak}")
 [ -z "${SAYLI_SKILL:-}" ] || args+=("--skill=$SAYLI_SKILL")
 [ -z "${SAYLI_VAR:-}" ] || args+=("--var=$SAYLI_VAR")
+[ -z "${SAYLI_LOCK:-}" ] || args+=("--lock=$SAYLI_LOCK")
+[ -z "${SAYLI_OUT:-}" ] || args+=("--out=$SAYLI_OUT")
 while IFS= read -r line; do
   [ -z "$line" ] || args+=("--allow=$line")
 done <<<"${SAYLI_ALLOW:-}"

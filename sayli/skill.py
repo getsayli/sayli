@@ -73,6 +73,16 @@ def scripts(root):
     return out
 
 
+def locked(path):
+    """Names of the community skills an Aeon instance has installed, from its skills.lock."""
+    if not os.path.isfile(path):
+        return set()                     # Aeon writes the file at the first install
+    data = json.loads(read(path, 16 << 20))
+    if not isinstance(data, list):
+        raise ValueError("%s is not a skills.lock" % path)
+    return {str(x["skill_name"]) for x in data if isinstance(x, dict) and x.get("skill_name")}
+
+
 def discover(root):
     """[(slug, folder)] from skills-pack.json, else every folder holding a SKILL.md."""
     real = os.path.realpath(root)

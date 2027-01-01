@@ -1,0 +1,33 @@
+# Tests the community skills installed in this Aeon instance with fake keys.
+# Copy to .github/workflows/sayli.yml. Give it no secrets: it runs other people's code.
+name: sayli
+on:
+  schedule:
+    - cron: "20 5 * * *"
+  push:
+    branches: [main]
+    paths: ["skills/**", "skills.lock"]
+  pull_request:
+    paths: ["skills/**", "skills.lock"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  sayli:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: getsayli/sayli@v0.2.0
+        with:
+          source: skills
+          lock: skills.lock
+          out: sayli-report
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sayli-report
+          path: sayli-report
+          retention-days: 14

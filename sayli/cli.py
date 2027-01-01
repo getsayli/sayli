@@ -41,6 +41,12 @@ def test_pack(source, sub, args):
         found = skill.discover(fetch(source, sub, tmp))
         if args.skill:
             found = [f for f in found if f[0] in args.skill]
+        if getattr(args, "lock", None):
+            names = skill.locked(args.lock)
+            found = [f for f in found if f[0] in names]
+            if not found:
+                print("No community skill is installed: nothing to test.", file=sys.stderr)
+                return []
         if not found:
             raise run.SayliError("no matching skill found in " + source)
         opts = dict(var=args.var, timeout=args.timeout or (600 if args.agent else 30), allow=args.allowed, agent=args.agent, model=args.model,
@@ -70,7 +76,7 @@ def save(folder, source, results):
 
 
 def worst(results):
-    return min((r["verdict"] for r in results), key=report.RANK.index)
+    return min((r["verdict"] for r in results), key=report.RANK.index, default="NO LEAK SEEN")
 
 
 def main(argv=None):
@@ -92,6 +98,7 @@ def main(argv=None):
         x.add_argument("--agent", action="store_true", help="let Claude carry out the skill (uses your ANTHROPIC_API_KEY, costs money)")
         x.add_argument("--model", help="model for --agent")
         x.add_argument("--max-model-calls", type=int, default=40, help="model calls per skill with --agent (40)")
+    t.add_argument("--lock", metavar="FILE", help="only the skills listed in this Aeon skills.lock")
     t.add_argument("--markdown", metavar="FILE", help="also write a Markdown summary")
     t.add_argument("--fail-on", choices=FAIL_ON, help="exit 1 only at this result or worse, otherwise 0")
     t.add_argument("--json", action="store_true", help="print JSON")

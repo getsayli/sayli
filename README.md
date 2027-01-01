@@ -59,10 +59,20 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: getsayli/sayli@v0.1.0
+      - uses: getsayli/sayli@v0.2.0
 ```
 
-Inputs: `source`, `skill`, `var`, `allow` (one `KEY=host` per line) and `fail-on` (`leak`, `review` or `untested`). Give the job no secrets: SAYLI does not need any.
+Inputs: `source`, `skill`, `lock`, `out`, `var`, `allow` (one `KEY=host` per line) and `fail-on` (`leak`, `review` or `untested`). Give the job no secrets: SAYLI does not need any.
+
+## Use it from Aeon
+
+The [aeon](aeon) folder is a skill pack. It tests the community skills your instance has installed, every day, in a job that holds none of your keys, and notifies you when a result changes.
+
+```bash
+bin/install-skill-pack getsayli/sayli --path aeon
+```
+
+Then follow the one-time setup in [aeon/README.md](aeon/README.md).
 
 ## What it catches
 

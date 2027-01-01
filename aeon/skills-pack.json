@@ -1,0 +1,20 @@
+{
+  "name": "SAYLI Pack",
+  "version": "0.2.0",
+  "description": "Find out which installed community skills leak your API keys. SAYLI runs them daily with fake keys in a separate job without secrets, and this skill notifies you when a result changes.",
+  "author": "getsayli",
+  "license": "MIT",
+  "homepage": "https://getsayli.com",
+  "skills": [
+    {
+      "slug": "sayli-check",
+      "path": "skills/sayli-check",
+      "description": "Report which installed community skills leak API keys, from a daily test with fake keys. Notifies only on change.",
+      "category": "dev",
+      "schedule": "50 6 * * *",
+      "default_enabled": false,
+      "secrets_required": [],
+      "capabilities": ["external_api", "sends_notifications"]
+    }
+  ]
+}
