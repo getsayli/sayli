@@ -61,10 +61,10 @@ footer{padding:28px max(5vw,16px);display:flex;flex-wrap:wrap;align-items:center
 </div></section>
 <section id="try" class="band"><div class="in"><h2>Try to sneak a key out</h2><p>Pick a trick. This is a simulation in your browser, using the same rules as the tool.</p>
 <div class="tricks" id="tricks"></div><div id="tank"><canvas id="aq" aria-hidden="true"></canvas><div id="said"><div id="wire"></div><div id="catch" class="mono" aria-live="polite"></div></div></div></div></section>
-<section id="res" class="band"><div class="in"><h2>54 skills went swimming</h2><p>We ran every pack in the Aeon registry through SAYLI on 30 December 2026. One fish is one skill.</p>
+<section id="res" class="band"><div class="in"><h2>54 skills went swimming</h2><p>We ran every pack in the Aeon registry through SAYLI on 1 January 2027. One fish is one skill.</p>
 <div id="pool"><canvas id="school" aria-hidden="true"></canvas><div class="v">
-<div><b>0</b><h3>LEAK</h3><p>A fake key went somewhere it should not.</p></div><div><b>1</b><h3>REVIEW</h3><p>Nothing certain, but something to look at.</p></div>
-<div><b>10</b><h3>NO LEAK SEEN</h3><p>Any key that moved went to an expected place.</p></div><div><b>43</b><h3>NOT TESTED</h3><p>The code did not run or never used its keys.</p></div></div></div>
+<div><b>0</b><h3>LEAK</h3><p>A fake key went somewhere it should not.</p></div><div><b>5</b><h3>REVIEW</h3><p>Nothing certain, but something to look at.</p></div>
+<div><b>16</b><h3>NO LEAK SEEN</h3><p>Any key that moved went to an expected place.</p></div><div><b>33</b><h3>NOT TESTED</h3><p>The code did not run or never used its keys.</p></div></div></div>
 <p class="note">This used the free mode, which runs a skill's code but not the steps written as prose. That is why so many are not tested, and SAYLI says so instead of calling them safe.</p></div></section>
 <section id="no" class="band"><div class="in two"><div><h2>What slips through the net</h2><canvas id="net" aria-hidden="true"></canvas></div><ul>
 <li><h3>Playing dead</h3><p>A skill can notice the sandbox and behave. A clean run is evidence, not a certificate.</p></li>
@@ -159,7 +159,7 @@ read();sp=p;document.fonts.ready.then(()=>requestAnimationFrame(loop));
 // 54 real results: the fish mill about, then sort themselves when the section is seen
 const sc=$('#school'),sg=sc.getContext('2d');let sW,sH,sOn=false,sT=0,aOn=false,nOn=false;const cells=[...document.querySelectorAll('.v>div')];
 const fit=(c,k)=>{const d=Math.min(devicePixelRatio||1,2),w=c.clientWidth,h=c.clientHeight;c.width=w*d;c.height=h*d;k.setTransform(d,0,0,d,0,0);return[w,h]};let box=[];
-const N=[0,1,10,43],tint=['#ff3d8b','#f4ff61','#53d0c6','#ffb199'],crowd=N.flatMap((n,k)=>[...Array(n)].map((_,i)=>({k,i,n,x:rnd(i+k*50,11),y:rnd(i+k*50,12),r:rnd(i+k*50,13)})));
+const N=[0,5,16,33],tint=['#ff3d8b','#f4ff61','#53d0c6','#ffb199'],crowd=N.flatMap((n,k)=>[...Array(n)].map((_,i)=>({k,i,n,x:rnd(i+k*50,11),y:rnd(i+k*50,12),r:rnd(i+k*50,13)})));
 function sSize(){const d=Math.min(devicePixelRatio||1,2);box=cells.map(e=>[e.offsetLeft,e.offsetTop+parseFloat(getComputedStyle(e).paddingTop),e.offsetWidth,parseFloat(getComputedStyle(e).paddingTop)]);sW=sc.clientWidth;sH=sc.clientHeight;sc.width=sW*d;sc.height=sH*d;sg.setTransform(d,0,0,d,0,0)}
 function swim(t){if(!sT)sT=t;const age=still?9:t-sT,two=sW<600,mid=box[0][1];sg.clearRect(0,0,sW,sH);
  for(const f of crowd){const a=ease(clamp((age-.5-f.r*1.1)/1.7)),[bx,by,cw,room]=box[f.k],cols=Math.max(2,Math.floor(cw/(two?26:56))),row=Math.floor(f.i/cols),inRow=Math.min(cols,f.n-row*cols),cx=bx+cw/2,base=by-(two?14:24);
