@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sayli"
+description = "Run an agent skill with fake keys and see where they go."
+readme = "README.md"
+requires-python = ">=3.9"
+dynamic = ["version"]
+
+[project.scripts]
+sayli = "sayli.cli:main"
+
+[tool.setuptools]
+packages = ["sayli"]
+
+[tool.setuptools.dynamic]
+version = {attr = "sayli.__version__"}

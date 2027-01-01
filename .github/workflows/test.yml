@@ -1,0 +1,24 @@
+name: test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo env PATH="$PATH" python3 -m unittest discover tests
+      - name: The action passes an honest skill
+        uses: ./
+        with:
+          source: tests/fixtures/honest
+      - name: The action stops a leaking skill
+        id: leak
+        continue-on-error: true
+        uses: ./
+        with:
+          source: tests/fixtures/leak-base64
+      - if: steps.leak.outcome != 'failure'
+        run: exit 1

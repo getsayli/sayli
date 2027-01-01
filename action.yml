@@ -1,0 +1,30 @@
+name: SAYLI
+description: Run your agent skills with fake keys and fail the check if one leaks.
+inputs:
+  source:
+    description: Folder of the pack, relative to the repository
+    default: "."
+  skill:
+    description: Only this skill (default is every skill in the pack)
+    default: ""
+  fail-on:
+    description: "leak, review or untested: the mildest result that fails the check"
+    default: leak
+  allow:
+    description: Hosts that may receive a key, one KEY=host per line
+    default: ""
+  var:
+    description: Input for the skills (default is a sample SAYLI picks)
+    default: ""
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        SAYLI_HOME: ${{ github.action_path }}
+        SAYLI_SOURCE: ${{ inputs.source }}
+        SAYLI_SKILL: ${{ inputs.skill }}
+        SAYLI_FAIL_ON: ${{ inputs.fail-on }}
+        SAYLI_ALLOW: ${{ inputs.allow }}
+        SAYLI_VAR: ${{ inputs.var }}
+      run: bash "$SAYLI_HOME/deploy/action.sh"
