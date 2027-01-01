@@ -66,7 +66,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - uses: getsayli/sayli@c4b2b829dc73bff05d3c03081cb607e6705164dc # v0.2.1
+      - uses: getsayli/sayli@2bb9428ec95fbcbfae085d0725c377776af987eb # v0.2.2
 ```
 
 Inputs: `source`, `skill`, `lock`, `out`, `var`, `allow` (one `KEY=host` per line) and `fail-on` (`leak`, `review` or `untested`). Give the job no secrets: SAYLI does not need any.
